@@ -27,3 +27,12 @@ plugins {
 }
 
 include(":app")
+
+gradle.beforeProject {
+    if (name == "sms_advanced") {
+        extensions.findByName("android")?.let { ext ->
+            ext.javaClass.getMethod("setNamespace", String::class.java)
+                .invoke(ext, "com.example.sms_advanced")
+        }
+    }
+}
